@@ -18,6 +18,7 @@ html,body{background:var(--kleur-basis)}
 /* naam en labels onder de screenshot, zoals de cases op mobiel */
 .versies .casekaart{aspect-ratio:auto;padding:calc(100% * 973 / 1440 + 20px) 0 4px;background:none;border-radius:0;overflow:visible}
 .versies .casekaart::before{display:none}
+.versies .casekaart{cursor:pointer} /* webpk.css verbergt de muis voor de volgcursor van de cases; die is hier niet */
 .versies .casekaart__foto{top:0;height:auto;aspect-ratio:1440 / 973;translate:none;border-radius:var(--hoek-kaart);transition:opacity .4s var(--ease)}
 .versies .casekaart:hover .casekaart__foto,.versies .casekaart:focus-visible .casekaart__foto{filter:none;scale:1;opacity:.8}
 .versies .casekaart__naam{position:static;font-size:clamp(30px,20px + 1.4vw,40px)}
