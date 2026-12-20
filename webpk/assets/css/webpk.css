@@ -627,7 +627,7 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   .voet-form { grid-template-columns: minmax(0, 1fr); }
   .site-voet__kolommen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-voet__onder { flex-direction: column; }
-  .site-voet { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }   /* ruimte voor de vaste actiebalk */
+  .site-voet { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }   /* 20-12: de actiebalk verdwijnt in de footer, dus geen extra ruimte meer */
 }
 /* 18-12 (Wal): onderregel uitlijnen. Desktop: copyright op één lijn met Klantportaal en de links. Mobiel: Klantportaal op een eigen regel, Privacy en Voorwaarden samen eronder. */
 @media (min-width:761px){.site-voet__onder{align-items:center}}

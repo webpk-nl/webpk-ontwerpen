@@ -31,6 +31,7 @@
   /* ---------- Scroll: ondergrond onder de kop (44px), header klein na 8px, actiebalk na de eerste sectie, parallax ---------- */
   var kop = $('.site-kop');
   var balk = $('.actiebalk');
+  var voet = $('.site-voet');
   var raf = 0, vorige = '';
   function tik() {
     if (raf) return;
@@ -42,6 +43,7 @@
         var r = secties[i].getBoundingClientRect();
         if (r.top <= 44 && r.bottom > 44) aan = i > 0;
       }
+      if (voet && voet.getBoundingClientRect().top < window.innerHeight) aan = false;   // 20-12 (Wal): in de footer weg, anders valt Klantportaal eronder
       if (!stil) {
         var vh = window.innerHeight;
         $$('[data-parallax]').forEach(function (b) {
