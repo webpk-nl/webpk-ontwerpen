@@ -613,6 +613,9 @@ textarea.voet-veld__invoer { min-height: 96px; resize: vertical; }
   }
 }
 @keyframes voet-in { from { transform: translateY(-28%); } to { transform: none; } }
+/* 20-12 (Wal): op mobiel is de footer zo hoog dat -28% de kop achter de vorige sectie verstopte. Hier een vaste, kleine afstand. */
+@keyframes voet-in-mobiel { from { transform: translateY(-64px); } to { transform: none; } }
+@media (max-width: 760px) { .site-voet__binnen { animation-name: voet-in-mobiel; } }
 
 @media (max-width: 1024px) {
   .site-voet__kolommen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
