@@ -1,3 +1,4 @@
+:root{--accent:#796B86}
 body{margin:0}
 /* regel: alle Host Grotesk-tekst 300 (light), ook knoppen en links; koppen Gilda 400 */
 /* typeschaal: 15 klein · 18 basis · 22 lead · 30 kaarttitel/prijs · 64 H2 */
@@ -33,7 +34,7 @@ body{font-weight:300;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:
 .as-pijl svg{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .as-pijl:hover svg{transform:translateX(4px)}
 .as-pijl,.as-link{transition:color .3s}
-.as-pijl:hover,.as-link:hover{color:#796B86 !important}
+.as-pijl:hover,.as-link:hover{color:var(--accent) !important}
 .as-pijl--schuin:hover svg{transform:translate(3px,-3px)}
 .as-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--bleed, 0px) - 48px) / 3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
 .as-track::-webkit-scrollbar{display:none}
@@ -188,8 +189,8 @@ section[data-m="revs"]{padding:0 20px 96px !important}
 .d-slot{display:flex;align-items:flex-end;padding:20px;box-sizing:border-box;background:rgba(11,10,9,.06);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(11,10,9,.55)}
 .d-regel{position:relative;display:flex;flex-direction:column;padding:28px 0 64px;border-top:1px solid rgba(11,10,9,.15);color:inherit;text-decoration:none;transition:border-color .3s}
 .d-regel-pijl{position:absolute;left:0;bottom:24px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.d-regel:hover{border-color:#796B86}
-.d-regel:hover .d-regel-pijl{transform:translate(3px,-3px);color:#796B86}
+.d-regel:hover{border-color:var(--accent)}
+.d-regel:hover .d-regel-pijl{transform:translate(3px,-3px);color:var(--accent)}
 section[data-d="meer"] .as-track{grid-auto-columns:calc((100% - 48px) / 3)}
 .d-opties{margin:32px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;font-size:18px;line-height:1.5;color:rgba(255,255,255,.78)}
 .d-opties li{padding:14px 0;border-top:1px solid rgba(255,255,255,.16)}
@@ -197,7 +198,7 @@ section[data-d="meer"] .as-track{grid-auto-columns:calc((100% - 48px) / 3)}
 /* regel: lijsten met dividers hebben nooit een lijn boven het eerste of onder het laatste item */
 .d-pakket{padding:32px 28px 36px;border:1px solid rgba(255,255,255,.2)}
 .d-check{display:flex;gap:12px;align-items:baseline}
-.d-check svg{flex:none;color:#796B86;transform:translateY(2px)}
+.d-check svg{flex:none;color:var(--accent);transform:translateY(2px)}
 .d-meerlijst{animation:as-in .5s both}
 /* brede collage onder de beschrijving: verspringend, hangt over de grens naar zwart */
 .d-col{position:relative;z-index:2;margin:160px calc(-1 * clamp(20px,4.5vw,64px)) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0}
@@ -308,3 +309,14 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .as-kop--open.as-kop--licht{background:transparent;box-shadow:none}
 /* hoofdfoto loopt bewust buiten de contentbreedte; niet horizontaal laten scrollen */
 main{overflow-x:clip}
+/* accentkleur-kiezer (alleen voor de preview, hoort niet bij het ontwerp) */
+.kk{position:fixed;z-index:80;right:16px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;font:300 14px/1.3 'Host Grotesk',sans-serif}
+.kk-knop{width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:var(--accent);box-shadow:0 6px 20px rgba(11,10,9,.3);cursor:pointer}
+.kk-paneel{order:-1;width:200px;padding:16px;background:#FFFFFF;color:#0B0A09;box-shadow:0 12px 32px rgba(11,10,9,.25)}
+.kk-paneel p{margin:0 0 10px}
+.kk-paneel input[type=color]{width:100%;height:40px;padding:0;border:1px solid rgba(11,10,9,.2);background:none;cursor:pointer}
+.kk-stalen{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.kk-stalen button{width:28px;height:28px;padding:0;border:1px solid rgba(11,10,9,.2);cursor:pointer}
+.kk-code{display:flex;justify-content:space-between;margin-top:12px;font-variant-numeric:tabular-nums}
+.kk-code button{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media (max-width:760px){.kk{right:10px}.kk-knop{width:40px;height:40px}}

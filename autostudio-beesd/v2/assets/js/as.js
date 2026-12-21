@@ -153,3 +153,33 @@
     if (e.key === 'Escape' && kop && kop.classList.contains('as-kop--open')) kop.classList.remove('as-kop--open');
   });
 })();
+
+// accentkleur-kiezer: alleen voor de preview. Kleur blijft bewaard tussen Home en detailpagina.
+(function () {
+  var STD = '#796B86', root = document.documentElement;
+  var bewaard = null;
+  try { bewaard = localStorage.getItem('as-accent'); } catch (e) {}
+  if (bewaard) root.style.setProperty('--accent', bewaard);
+  var huidig = bewaard || STD;
+  var stalen = ['#796B86', '#8A4B2C', '#86683F', '#2C4636', '#1F3A5F', '#7A1F2B', '#0B0A09'];
+  var kk = document.createElement('div');
+  kk.className = 'kk';
+  kk.innerHTML = '<div class="kk-paneel" id="kk-paneel" hidden><p>Accentkleur</p>' +
+    '<input type="color" aria-label="Kies een accentkleur">' +
+    '<div class="kk-stalen">' + stalen.map(function (c) { return '<button type="button" data-kleur="' + c + '" aria-label="Accentkleur ' + c + '" style="background:' + c + '"></button>'; }).join('') + '</div>' +
+    '<div class="kk-code"><span></span><button type="button" data-kleur="' + STD + '">Standaard</button></div></div>' +
+    '<button class="kk-knop" type="button" aria-expanded="false" aria-controls="kk-paneel" aria-label="Accentkleur aanpassen"></button>';
+  document.body.appendChild(kk);
+  var paneel = kk.querySelector('.kk-paneel'), knop = kk.querySelector('.kk-knop'), invoer = kk.querySelector('input'), code = kk.querySelector('.kk-code span');
+  function zet(c) {
+    huidig = c.toUpperCase();
+    root.style.setProperty('--accent', huidig);
+    invoer.value = huidig.toLowerCase(); code.textContent = huidig;
+    try { localStorage.setItem('as-accent', huidig); } catch (e) {}
+  }
+  zet(huidig);
+  knop.addEventListener('click', function () { paneel.hidden = !paneel.hidden; knop.setAttribute('aria-expanded', String(!paneel.hidden)); });
+  invoer.addEventListener('input', function () { zet(invoer.value); });
+  kk.addEventListener('click', function (e) { var b = e.target.closest('[data-kleur]'); if (b) zet(b.dataset.kleur); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !paneel.hidden) { paneel.hidden = true; knop.setAttribute('aria-expanded', 'false'); knop.focus(); } });
+})();
