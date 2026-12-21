@@ -37,4 +37,4 @@
 - Specs, opties, pakketten en beschrijving komen uit de advertentie op autostudiobeesd.nl. Op de echte site uit de voorraadkoppeling.
 
 ## Accentkleur-kiezer (alleen preview)
-- Rechts in het midden staat een ronde knop met een color picker en een paar voorgestelde kleuren. Die verandert `--accent` live op Home en de detailpagina en onthoudt de keuze in de browser. Hoort niet bij het ontwerp: niet nabouwen. De accentkleur staat in de CSS als `var(--accent)`, standaard `#796B86`.
+- Rechts in het midden staat een ronde knop met een vrije kleurkiezer (vlak, tintbalk en hexcode). Die verandert `--accent` live op Home en de detailpagina en onthoudt de keuze in de browser. Hoort niet bij het ontwerp: niet nabouwen. De accentkleur staat in de CSS als `var(--accent)`, standaard `#796B86`.

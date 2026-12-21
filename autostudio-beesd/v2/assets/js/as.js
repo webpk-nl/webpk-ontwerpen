@@ -154,32 +154,70 @@
   });
 })();
 
-// accentkleur-kiezer: alleen voor de preview. Kleur blijft bewaard tussen Home en detailpagina.
+// accentkleur-kiezer: alleen voor de preview. Vrije kleurkeuze (vlak + tint + hexcode); blijft bewaard tussen Home en detailpagina.
 (function () {
   var STD = '#796B86', root = document.documentElement;
   var bewaard = null;
   try { bewaard = localStorage.getItem('as-accent'); } catch (e) {}
-  if (bewaard) root.style.setProperty('--accent', bewaard);
-  var huidig = bewaard || STD;
-  var stalen = ['#796B86', '#8A4B2C', '#86683F', '#2C4636', '#1F3A5F', '#7A1F2B', '#0B0A09'];
   var kk = document.createElement('div');
   kk.className = 'kk';
   kk.innerHTML = '<div class="kk-paneel" id="kk-paneel" hidden><p>Accentkleur</p>' +
-    '<input type="color" aria-label="Kies een accentkleur">' +
-    '<div class="kk-stalen">' + stalen.map(function (c) { return '<button type="button" data-kleur="' + c + '" aria-label="Accentkleur ' + c + '" style="background:' + c + '"></button>'; }).join('') + '</div>' +
-    '<div class="kk-code"><span></span><button type="button" data-kleur="' + STD + '">Standaard</button></div></div>' +
+    '<div class="kk-vlak" tabindex="0" role="slider" aria-label="Verzadiging en helderheid"><span class="kk-stip"></span></div>' +
+    '<div class="kk-tint" tabindex="0" role="slider" aria-label="Tint" aria-valuemin="0" aria-valuemax="360"><span class="kk-stip"></span></div>' +
+    '<div class="kk-rij"><input type="text" maxlength="7" spellcheck="false" aria-label="Hexcode"><button type="button" data-std>Standaard</button></div></div>' +
     '<button class="kk-knop" type="button" aria-expanded="false" aria-controls="kk-paneel" aria-label="Accentkleur aanpassen"></button>';
   document.body.appendChild(kk);
-  var paneel = kk.querySelector('.kk-paneel'), knop = kk.querySelector('.kk-knop'), invoer = kk.querySelector('input'), code = kk.querySelector('.kk-code span');
-  function zet(c) {
-    huidig = c.toUpperCase();
-    root.style.setProperty('--accent', huidig);
-    invoer.value = huidig.toLowerCase(); code.textContent = huidig;
-    try { localStorage.setItem('as-accent', huidig); } catch (e) {}
+  var paneel = kk.querySelector('.kk-paneel'), knop = kk.querySelector('.kk-knop');
+  var vlak = kk.querySelector('.kk-vlak'), tint = kk.querySelector('.kk-tint'), hexIn = kk.querySelector('input');
+  var h = 0, s = 0, v = 0;
+
+  function hsv2hex(h, s, v) {
+    var f = function (n) { var k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+    return '#' + [f(5), f(3), f(1)].map(function (x) { return ('0' + Math.round(x * 255).toString(16)).slice(-2); }).join('').toUpperCase();
   }
-  zet(huidig);
+  function hex2hsv(hex) {
+    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+    var max = Math.max(r, g, b), d = max - Math.min(r, g, b), hh = 0;
+    if (d) hh = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [(hh * 60 + 360) % 360, max ? d / max : 0, max];
+  }
+  function teken(hexTyp) {
+    var hex = hsv2hex(h, s, v);
+    root.style.setProperty('--accent', hex);
+    vlak.style.backgroundColor = 'hsl(' + h + ',100%,50%)';
+    vlak.firstChild.style.left = (s * 100) + '%'; vlak.firstChild.style.top = ((1 - v) * 100) + '%';
+    tint.firstChild.style.left = (h / 360 * 100) + '%';
+    tint.setAttribute('aria-valuenow', Math.round(h));
+    vlak.setAttribute('aria-valuetext', 'verzadiging ' + Math.round(s * 100) + '%, helderheid ' + Math.round(v * 100) + '%');
+    if (!hexTyp) hexIn.value = hex;
+    try { localStorage.setItem('as-accent', hex); } catch (e) {}
+  }
+  function zetHex(hex, hexTyp) { var a = hex2hsv(hex); h = a[0]; s = a[1]; v = a[2]; teken(hexTyp); }
+  zetHex(/^#[0-9a-f]{6}$/i.test(bewaard || '') ? bewaard : STD);
+
+  function sleep(el, fn) {
+    var bij = function (e) { var r = el.getBoundingClientRect(); fn(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))); };
+    el.addEventListener('pointerdown', function (e) { el.setPointerCapture(e.pointerId); bij(e); el.addEventListener('pointermove', bij); });
+    el.addEventListener('pointerup', function () { el.removeEventListener('pointermove', bij); });
+  }
+  sleep(vlak, function (x, y) { s = x; v = 1 - y; teken(); });
+  sleep(tint, function (x) { h = x * 360; teken(); });
+  vlak.addEventListener('keydown', function (e) {
+    var d = e.shiftKey ? 0.1 : 0.02, k = e.key;
+    if (k === 'ArrowLeft') s = Math.max(0, s - d); else if (k === 'ArrowRight') s = Math.min(1, s + d);
+    else if (k === 'ArrowUp') v = Math.min(1, v + d); else if (k === 'ArrowDown') v = Math.max(0, v - d); else return;
+    e.preventDefault(); teken();
+  });
+  tint.addEventListener('keydown', function (e) {
+    var d = e.shiftKey ? 30 : 5;
+    if (e.key === 'ArrowLeft') h = (h - d + 360) % 360; else if (e.key === 'ArrowRight') h = (h + d) % 360; else return;
+    e.preventDefault(); teken();
+  });
+  hexIn.addEventListener('input', function () {
+    var w = hexIn.value.trim(); if (w[0] !== '#') w = '#' + w;
+    if (/^#[0-9a-f]{6}$/i.test(w)) zetHex(w, true);
+  });
+  kk.querySelector('[data-std]').addEventListener('click', function () { zetHex(STD); });
   knop.addEventListener('click', function () { paneel.hidden = !paneel.hidden; knop.setAttribute('aria-expanded', String(!paneel.hidden)); });
-  invoer.addEventListener('input', function () { zet(invoer.value); });
-  kk.addEventListener('click', function (e) { var b = e.target.closest('[data-kleur]'); if (b) zet(b.dataset.kleur); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !paneel.hidden) { paneel.hidden = true; knop.setAttribute('aria-expanded', 'false'); knop.focus(); } });
 })();
