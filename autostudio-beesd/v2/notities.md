@@ -1,7 +1,8 @@
 # Auto Studio Beesd — notities voor de bouwer
 
 ## Pagina's
-- Er is alleen een Home (`index.html`). Collectie, detailpagina, Diensten, Over ons, Zoekopdracht en Contact volgen. Alle links naar die pagina's staan nog op `#`.
+- Home (`index.html`) en de detailpagina van de Audi A6 Avant 55 TFSI e (`audi-a6-avant.html`, voorlopig goedgekeurd op 21-12-2026). De A6 staat op plek 1 bij Net binnen in Beesd en linkt naar die detailpagina; de andere auto's linken nog nergens heen.
+- Collectie, Diensten, Over ons, Zoekopdracht en Contact volgen. Links daarnaartoe staan nog op `#`.
 
 ## Gekozen varianten
 - Eén accentkleur, `#796B86` (prijzen, sterren, hover van tekstlinks). Geen tweede accentkleur.
@@ -27,3 +28,10 @@
 - Auto's (titels, uitvoeringen, prijzen, km, foto's) komen van het huidige aanbod van de dealer. Op de echte site komt dit uit de voorraadkoppeling.
 - Reviews zijn echte Google-reviews (17-12-2026, 5,0 uit 77), letterlijk overgenomen. Op de echte site uit een Google-koppeling.
 - Adres, telefoon en WhatsApp zijn echt. Nog open: e-mailadres (de e-mailknop wijst naar `#`), openingstijden, eigen foto's en video, social-links.
+
+## Detailpagina (21-12-2026)
+- Alle foto's op de pagina (hoofdfoto, velgdetail en de vier collagefoto's) openen één lightbox met 15 foto's, bij de foto waarop je klikt. Bladeren met de pijlknoppen, de thumbnails of de pijltjestoetsen; Escape sluit.
+- Tabs Uitrusting, Afleverpakketten en Specificaties. "Meer opties" klapt de overige optiegroepen uit.
+- Proefrit aanvragen opent WhatsApp met een vooraf ingevuld bericht over deze auto.
+- Mobiele actiebalk verschijnt zodra de hoofdfoto voorbij is.
+- Specs, opties, pakketten en beschrijving komen uit de advertentie op autostudiobeesd.nl. Op de echte site uit de voorraadkoppeling.
